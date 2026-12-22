@@ -1,6 +1,12 @@
 const clanNews = [
     
      {
+        title: "Welcome Back, R E M N A N T!",
+        date: "2026-12-22",
+        content: "After being away for a while, <-:: R E M N A N T ::-> (GR 8117050) is officially back in action",
+        author: "$hädøw"
+    },
+    {
         title: "Council Appointment — Hawk",
         date: "2026-12-20",
         content: "The Shadows Elect Their Shield — Hawk. Forged across years of tournaments and bound by unyielding allegiance to -»|S.G|«-, Hawk joins the Council to uphold standards, enforce order, and lead by example.",
