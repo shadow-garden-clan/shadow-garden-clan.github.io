@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="google49e627618454418b" />
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Shadow Garden Clan Official News",
+      "description": "Latest updates, recruitments, and warnings from the SG Clan community.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Shadow Garden Clan",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://shadow-garden-clan-sg.netlify.app/shadow.png"
+        }
+      }
+    }
+    </script>
+
+    <title>Home | -»|S.G|«- Shadow Garden Clan Official</title>
+    <style>
+        body { background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); background-attachment: fixed; color: white; font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 20px 20px; min-height: 100vh; }
+        body.home-bg { background: url('home.png') no-repeat center center fixed; background-size: cover; }
+        .header-fixed { text-align: center; margin-bottom: 15px; z-index: 10; } 
+        .logo-container img { width: 280px; filter: drop-shadow(0 0 15px rgba(0, 162, 255, 0.35)); margin-bottom: 5px; }
+        .management-section { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-bottom: 15px; } 
+        .identity-line { font-size: 16px; display: flex; align-items: flex-start; gap: 15px; }
+        .my-title { color: #ffd700; font-weight: bold; width: 160px; text-align: left; }
+        .leader-title { color: #ff4500; font-weight: bold; width: 160px; text-align: left; }
+        .council-title { color: #00f2ff; font-weight: bold; width: 160px; text-align: left; }
+        .name-text { color: #ffffff; font-weight: 500; display: block; margin-bottom: 2px; }
+        .id-text-top { color: #ffffff; font-size: 13px; }
+        .nav-bar { display: flex; gap: 25px; background: rgba(0, 0, 0, 0.65); padding: 12px 35px; border-radius: 35px; border: 1px solid rgba(255, 255, 255, 0.12); margin-top: -15px; margin-bottom: 30px; backdrop-filter: blur(12px); z-index: 10; }
+        .nav-link { color: #aaa; text-decoration: none; font-size: 15px; letter-spacing: 2px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .nav-link:hover, .nav-link.active { color: #ffd700; }
+        .page-content { display: block; width: 100%; max-width: 1100px; text-align: center; z-index: 5; animation: fadeIn 0.5s ease-out; }
+        
+        .news-btn { background: linear-gradient(45deg, #8b0000, #2b0000); color: #ffd700; border: 1px solid #ffd700; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; letter-spacing: 2px; transition: 0.3s; margin-top: 20px; box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+        .news-btn:hover { background: #ffd700; color: black; box-shadow: 0 0 20px #ffd700; }
+
+        #news-container { 
+            display: none; 
+            margin-top: 20px; 
+            background: rgba(0, 0, 0, 0.6); 
+            border: 1px solid rgba(255, 215, 0, 0.25); 
+            border-radius: 12px; 
+            padding: 20px; 
+            text-align: left; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            max-height: 400px; 
+            overflow-y: auto; 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        .news-item { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 15px 0; }
+        .news-item:last-child { border-bottom: none; }
+        .news-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .news-title { color: #ffd700; font-weight: bold; letter-spacing: 1px; font-size: 15px; }
+        .news-date { color: rgba(255, 255, 255, 0.5); font-size: 12px; font-weight: bold; }
+        .news-text { color: #ffffff; margin-top: 6px; display: block; text-shadow: 1px 1px 2px black; line-height: 1.6; font-size: 16px; }
+        .news-author { color: #00f2ff; font-size: 12px; font-weight: bold; text-align: right; display: block; font-style: italic; margin-top: 8px; }
+
+        #news-container::-webkit-scrollbar { width: 4px; }
+        #news-container::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="home-bg">
+
+    <div class="header-fixed">
+        <div class="logo-container"><img src="shadow.png" alt="Shadow Garden Clan"></div>
+        <div class="management-section">
+            <div class="identity-line">
+                <span class="my-title">FOUNDER</span>
+                <span style="color: #444;">|</span>
+                <span class="name-text">$hädøw <span class="id-text-top">(GR 11512482)</span></span>
+            </div>
+            <div class="identity-line">
+                <span class="leader-title">CLAN LEADER</span>
+                <span style="color: #444;">|</span>
+                <span class="name-text">Vòl¢áñõ <span class="id-text-top">(GR 12641024)</span></span>
+            </div>
+            <div class="identity-line">
+                <span class="council-title">COUNCIL</span>
+                <span style="color: #444;">|</span>
+                <div>
+                    <span class="name-text">Hawk <span class="id-text-top">(GR 13349242)</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link active">HOME</a>
+        <a href="about.html" class="nav-link">ABOUT US</a>
+        <a href="rules.html" class="nav-link">RULES</a>
+        <a href="members.html" class="nav-link">MEMBERS</a>
+        <a href="links.html" class="nav-link">LINKS</a>
+    </div>
+
+    <div id="home" class="page-content">
+        <h2 style="font-size: 28px; letter-spacing: 4px; text-shadow: 2px 2px 4px black;">Shadow Garden Clan</h2>
+        <p style="color: #ccc; font-size: 18px; text-shadow: 1px 1px 3px black;">
+            Official home of the <strong>-»|S.G|«-</strong> community. Dominating from the shadows.
+        </p>
+        <button class="news-btn" onclick="toggleNews()">LATEST NEWS</button>
+        <div id="news-container">
+            <div id="news-list"></div>
+        </div>
+    </div>
+
+    <!-- مشغل الموسيقى -->
+    <audio id="bg-music" src="https://github.com/sg6529170-droid/shadow/releases/download/v1/bgm.mp3" loop preload="auto" autoplay></audio>
+
+    <div id="music-panel" style="
+        position: fixed;
+        bottom: 18px;
+        left: 18px;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 0, 0, 0.85);
+        border: 1px solid rgba(255, 215, 0, 0.65);
+        border-radius: 999px;
+        padding: 7px 12px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    ">
+        <button id="music-toggle" type="button" aria-label="Toggle music" style="
+            background: transparent;
+            border: none;
+            color: #ffd700;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0 4px;
+        ">♪ ON</button>
+
+        <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.1" aria-label="Volume" style="
+            width: 75px;
+            accent-color: #ffd700;
+            cursor: pointer;
+        ">
+    </div>
+
+    <script src="news.js"></script>
+    <script>
+        function toggleNews() {
+            const container = document.getElementById('news-container');
+            container.style.display = container.style.display === 'block' ? 'none' : 'block';
+        }
+        function loadNews() {
+            const newsList = document.getElementById('news-list');
+            if (typeof clanNews !== 'undefined') {
+                newsList.innerHTML = clanNews.map(item => {
+                    const dateParts = item.date.split('-');
+                    const formattedDate = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
+                    return `
+                        <article class="news-item">
+                            <div class="news-header">
+                                <span class="news-title">${item.title}</span>
+                                <time class="news-date" datetime="${item.date}">${formattedDate}</time>
+                            </div>
+                            <span class="news-text">${item.content}</span>
+                            <span class="news-author">— By: ${item.author}</span>
+                        </article>
+                    `;
+                }).join('');
+            }
+        }
+        window.onload = loadNews;
+
+        // كود تشغيل الموسيقى المستمر
+        (() => {
+            const audio = document.getElementById('bg-music');
+            const btn = document.getElementById('music-toggle');
+            const vol = document.getElementById('music-volume');
+            const panel = document.getElementById('music-panel');
+            if (!audio || !btn || !vol || !panel) return;
+
+            const savedVol = localStorage.getItem('sg_music_vol');
+            const savedState = localStorage.getItem('sg_music_on');
+            const savedTime = parseFloat(localStorage.getItem('sg_music_time') || '0');
+
+            const shouldPlay = savedState === null ? true : savedState === 'true';
+            const initialVol = savedVol !== null ? parseFloat(savedVol) : 0.1;
+
+            audio.volume = isNaN(initialVol) ? 0.1 : initialVol;
+            vol.value = audio.volume;
+
+            let playing = false;
+            let timeApplied = false;
+
+            const syncUI = () => {
+                btn.textContent = playing ? '♪ ON' : '♪ OFF';
+                btn.style.color = playing ? '#00f2ff' : '#ffd700';
+                panel.style.borderColor = playing ? 'rgba(0, 242, 255, 0.8)' : 'rgba(255, 215, 0, 0.65)';
+            };
+
+            audio.addEventListener('playing', () => {
+                if (!timeApplied && savedTime > 0 && audio.duration && savedTime < audio.duration - 1) {
+                    audio.currentTime = savedTime;
+                    timeApplied = true;
+                }
+            });
+
+            const tryPlay = () => {
+                audio.play().then(() => {
+                    playing = true;
+                    syncUI();
+                }).catch(() => {
+                    playing = false;
+                    syncUI();
+                    const unlock = () => {
+                        if (localStorage.getItem('sg_music_on') !== 'false') {
+                            audio.play().then(() => {
+                                playing = true;
+                                syncUI();
+                            }).catch(() => {});
+                        }
+                        document.removeEventListener('click', unlock);
+                        document.removeEventListener('keydown', unlock);
+                    };
+                    document.addEventListener('click', unlock, { once: true });
+                    document.addEventListener('keydown', unlock, { once: true });
+                });
+            };
+
+            if (shouldPlay) {
+                tryPlay();
+            } else {
+                syncUI();
+            }
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!playing) {
+                    audio.play().then(() => {
+                        playing = true;
+                        localStorage.setItem('sg_music_on', 'true');
+                        syncUI();
+                    }).catch(() => {
+                        btn.textContent = '♪ Err';
+                    });
+                } else {
+                    audio.pause();
+                    playing = false;
+                    localStorage.setItem('sg_music_on', 'false');
+                    syncUI();
+                }
+            });
+
+            vol.addEventListener('input', (e) => {
+                e.stopPropagation();
+                const v = parseFloat(vol.value);
+                audio.volume = v;
+                localStorage.setItem('sg_music_vol', String(v));
+            });
+
+            setInterval(() => {
+                if (!audio.paused) localStorage.setItem('sg_music_time', String(audio.currentTime || 0));
+            }, 1000);
+
+            window.addEventListener('beforeunload', () => {
+                localStorage.setItem('sg_music_time', String(audio.currentTime || 0));
+            });
+        })();
+    </script>
+</body>
+</html>

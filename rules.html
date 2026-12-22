@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules | -»|S.G|«- Shadow Garden Clan</title>
+    <style>
+        body { background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); background-attachment: fixed; color: white; font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 20px 20px; min-height: 100vh; }
+        body.rules-bg { background: url('rules.jpg') no-repeat center center fixed; background-size: cover; }
+        .header-fixed { text-align: center; margin-bottom: 15px; z-index: 10; } 
+        .logo-container img { width: 280px; filter: drop-shadow(0 0 15px rgba(0, 162, 255, 0.35)); margin-bottom: 5px; }
+        .nav-bar { display: flex; gap: 25px; background: rgba(0, 0, 0, 0.65); padding: 12px 35px; border-radius: 35px; border: 1px solid rgba(255, 255, 255, 0.12); margin-top: -10px; margin-bottom: 30px; backdrop-filter: blur(12px); z-index: 10; }
+        .nav-link { color: #aaa; text-decoration: none; font-size: 15px; letter-spacing: 2px; transition: 0.3s; font-weight: bold; }
+        .nav-link:hover, .nav-link.active { color: #ffd700; }
+        .page-content { display: block; width: 100%; max-width: 1100px; text-align: center; z-index: 5; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .rules-container { background: rgba(0, 0, 0, 0.7); padding: 35px; border-radius: 15px; border: 1.5px dashed rgba(255, 215, 0, 0.4); display: inline-block; text-align: left; max-width: 850px; }
+        .rules-container p { font-size: 18px; line-height: 1.8; margin-bottom: 20px; color: #fff; text-shadow: 1px 1px 2px black; }
+    </style>
+</head>
+<body class="rules-bg">
+
+    <div class="header-fixed">
+        <div class="logo-container"><img src="shadow.png" alt="Shadow Garden Clan"></div>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="about.html" class="nav-link">ABOUT US</a>
+        <a href="rules.html" class="nav-link active">RULES</a>
+        <a href="members.html" class="nav-link">MEMBERS</a>
+        <a href="links.html" class="nav-link">LINKS</a>
+    </div>
+
+    <div id="rules" class="page-content">
+        <h2 style="color: #ffd700; font-size: 28px; letter-spacing: 5px; margin-bottom: 25px;">CLAN RULES</h2>
+        <div class="rules-container">
+            <p>1. Respect all members and be loyal to Shadow Garden Clan.</p>
+            <p>2. Do not remove the tag <span style="color:#ffd700; font-weight:bold;">-»|S.G|«-</span> for more than 6 hours.</p>
+            <p>3. Cheating is strictly prohibited, otherwise you will be <span style="color:#ff4d4d; font-weight:bold;">expelled</span> from the clan.</p>
+            <p>4. Only the use of <span style="color:#00f2ff; font-weight:bold;">AutoClicker</span> is permitted; anything else is considered cheating.</p>
+            <p>5. You can have <span style="font-style: italic; color: #bbb;">aka</span>, but don't use it with the clan tag.</p>
+            <p>6. Don't share your account with another player for important games.</p>
+            <p>7. Do not insult or bully anyone, because we are <span style="color:#00f2ff; font-weight:bold;">above that</span>.</p>
+        </div>
+    </div>
+
+    <!-- مشغل الموسيقى -->
+    <audio id="bg-music" src="https://github.com/sg6529170-droid/shadow/releases/download/v1/bgm.mp3" loop preload="auto" autoplay></audio>
+
+    <div id="music-panel" style="
+        position: fixed;
+        bottom: 18px;
+        left: 18px;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 0, 0, 0.85);
+        border: 1px solid rgba(255, 215, 0, 0.65);
+        border-radius: 999px;
+        padding: 7px 12px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    ">
+        <button id="music-toggle" type="button" aria-label="Toggle music" style="
+            background: transparent;
+            border: none;
+            color: #ffd700;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0 4px;
+        ">♪ ON</button>
+
+        <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.1" aria-label="Volume" style="
+            width: 75px;
+            accent-color: #ffd700;
+            cursor: pointer;
+        ">
+    </div>
+
+    <script>
+        (() => {
+            const audio = document.getElementById('bg-music');
+            const btn = document.getElementById('music-toggle');
+            const vol = document.getElementById('music-volume');
+            const panel = document.getElementById('music-panel');
+            if (!audio || !btn || !vol || !panel) return;
+
+            const savedVol = localStorage.getItem('sg_music_vol');
+            const savedState = localStorage.getItem('sg_music_on');
+            const savedTime = parseFloat(localStorage.getItem('sg_music_time') || '0');
+
+            const shouldPlay = savedState === null ? true : savedState === 'true';
+            const initialVol = savedVol !== null ? parseFloat(savedVol) : 0.1;
+
+            audio.volume = isNaN(initialVol) ? 0.1 : initialVol;
+            vol.value = audio.volume;
+
+            let playing = false;
+            let timeApplied = false;
+
+            const syncUI = () => {
+                btn.textContent = playing ? '♪ ON' : '♪ OFF';
+                btn.style.color = playing ? '#00f2ff' : '#ffd700';
+                panel.style.borderColor = playing ? 'rgba(0, 242, 255, 0.8)' : 'rgba(255, 215, 0, 0.65)';
+            };
+
+            audio.addEventListener('playing', () => {
+                if (!timeApplied && savedTime > 0 && audio.duration && savedTime < audio.duration - 1) {
+                    audio.currentTime = savedTime;
+                    timeApplied = true;
+                }
+            });
+
+            const tryPlay = () => {
+                audio.play().then(() => {
+                    playing = true;
+                    syncUI();
+                }).catch(() => {
+                    playing = false;
+                    syncUI();
+                    const unlock = () => {
+                        if (localStorage.getItem('sg_music_on') !== 'false') {
+                            audio.play().then(() => {
+                                playing = true;
+                                syncUI();
+                            }).catch(() => {});
+                        }
+                        document.removeEventListener('click', unlock);
+                        document.removeEventListener('keydown', unlock);
+                    };
+                    document.addEventListener('click', unlock, { once: true });
+                    document.addEventListener('keydown', unlock, { once: true });
+                });
+            };
+
+            if (shouldPlay) {
+                tryPlay();
+            } else {
+                syncUI();
+            }
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!playing) {
+                    audio.play().then(() => {
+                        playing = true;
+                        localStorage.setItem('sg_music_on', 'true');
+                        syncUI();
+                    }).catch(() => {
+                        btn.textContent = '♪ Err';
+                    });
+                } else {
+                    audio.pause();
+                    playing = false;
+                    localStorage.setItem('sg_music_on', 'false');
+                    syncUI();
+                }
+            });
+
+            vol.addEventListener('input', (e) => {
+                e.stopPropagation();
+                const v = parseFloat(vol.value);
+                audio.volume = v;
+                localStorage.setItem('sg_music_vol', String(v));
+            });
+
+            setInterval(() => {
+                if (!audio.paused) localStorage.setItem('sg_music_time', String(audio.currentTime || 0));
+            }, 1000);
+
+            window.addEventListener('beforeunload', () => {
+                localStorage.setItem('sg_music_time', String(audio.currentTime || 0));
+            });
+        })();
+    </script>
+
+</body>
+</html>

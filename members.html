@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members List | -»|S.G|«- Shadow Garden Clan</title>
+    <style>
+        body { background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); background-attachment: fixed; color: white; font-family: 'Segoe UI', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 20px 20px; min-height: 100vh; }
+        body.members-bg { background: url('members.jpg') no-repeat center center fixed; background-size: cover; }
+        .header-fixed { text-align: center; margin-bottom: 15px; z-index: 10; } 
+        .logo-container img { width: 280px; filter: drop-shadow(0 0 15px rgba(0, 162, 255, 0.35)); margin-bottom: 5px; }
+        .nav-bar { display: flex; gap: 25px; background: rgba(0, 0, 0, 0.65); padding: 12px 35px; border-radius: 35px; border: 1px solid rgba(255, 255, 255, 0.12); margin-top: -10px; margin-bottom: 30px; backdrop-filter: blur(12px); z-index: 10; }
+        .nav-link { color: #aaa; text-decoration: none; font-size: 15px; letter-spacing: 2px; transition: 0.3s; font-weight: bold; }
+        .nav-link:hover, .nav-link.active { color: #ffd700; }
+        .page-content { display: block; width: 100%; max-width: 1100px; text-align: center; z-index: 5; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .grid { display: flex; gap: 20px; flex-wrap: nowrap; justify-content: center; margin-top: 10px; align-items: stretch; }
+        .box { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 25px; width: 330px; min-height: 200px; }
+        .box h3 { font-size: 18px; letter-spacing: 2px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        
+        /* Unified Card System */
+        .member-list { display: flex; flex-direction: column; gap: 10px; }
+        .member-card { position: relative; margin: 0; padding: 10px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; color: #f2f2f2; font-size: 16px; font-weight: 500; transition: 0.25s ease; }
+        .member-card .id-num { color: #a8a8a8; font-size: 13px; display: block; margin-top: 3px; font-weight: 400; }
+
+        /* Hover Flag Inside Card Right (0.3s delay) */
+        .flag-badge {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%) translateX(6px);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            background: rgba(10, 12, 16, 0.92);
+            border: 1px solid rgba(248, 250, 252, 0.55);
+            border-radius: 6px;
+            padding: 3px 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            transition: opacity 0.2s ease 0s, transform 0.2s ease 0s, visibility 0s linear 0.2s;
+        }
+        .flag-badge img {
+            display: block;
+            width: 24px;
+            height: 15px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        .flag-country {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #e2e8f0;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+        .member-card[data-flag]:hover .flag-badge {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-50%) translateX(0);
+            transition: opacity 0.25s ease 0.3s, transform 0.25s ease 0.3s, visibility 0s linear 0.3s;
+        }
+
+        /* Role Badges & Fixed Accent Cards (All Left-Aligned) */
+        .role-badge { position: absolute; top: 8px; left: 10px; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
+
+        /* Founder: Royal White / Crystal Silver + Crown above notched/chamfered frame */
+        .member-card.founder-card {
+            border-color: rgba(248, 250, 252, 0.72);
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.14), rgba(203, 213, 225, 0.06));
+            box-shadow: 0 0 16px rgba(226, 232, 240, 0.22);
+            padding-top: 16px;
+        }
+        .founder-badge-wrap {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: visible;
+            z-index: 3;
+        }
+        .founder-crown {
+            width: 13px;
+            height: 8px;
+            margin-bottom: -2px;
+            filter: drop-shadow(0 0 4px rgba(248, 250, 252, 0.85));
+            pointer-events: none;
+        }
+        .role-badge.founder-badge {
+            position: static;
+            color: #f8fafc;
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.24), rgba(148, 163, 184, 0.16));
+            border: 1px solid rgba(248, 250, 252, 0.85);
+            border-radius: 2px;
+            box-shadow: inset 0 0 0 1px rgba(203, 213, 225, 0.35), 0 0 10px rgba(226, 232, 240, 0.25);
+            padding: 2px 8px;
+        }
+
+        .member-card.leader-card { border-color: rgba(255, 69, 0, 0.55); background: rgba(255, 69, 0, 0.08); box-shadow: 0 0 12px rgba(255, 69, 0, 0.14); }
+        .role-badge.leader-badge { color: #ff9d7a; background: rgba(255, 69, 0, 0.18); border: 1px solid rgba(255, 69, 0, 0.65); }
+
+        .member-card.council-card { border-color: rgba(0, 242, 255, 0.55); background: rgba(0, 242, 255, 0.08); box-shadow: 0 0 12px rgba(0, 242, 255, 0.14); }
+        .role-badge.council-badge { color: #8ef8ff; background: rgba(0, 242, 255, 0.16); border: 1px solid rgba(0, 242, 255, 0.6); }
+
+        /* Hover Glow per Rank */
+        .gold-border .member-card:hover { border-color: rgba(255, 215, 0, 0.55); background: rgba(255, 215, 0, 0.07); }
+        .gold-border .member-card.founder-card:hover { border-color: rgba(248, 250, 252, 0.98); background: linear-gradient(135deg, rgba(248, 250, 252, 0.2), rgba(203, 213, 225, 0.1)); }
+        .gold-border .member-card.leader-card:hover { border-color: rgba(255, 69, 0, 0.85); background: rgba(255, 69, 0, 0.13); }
+        .gold-border .member-card.council-card:hover { border-color: rgba(0, 242, 255, 0.85); background: rgba(0, 242, 255, 0.13); }
+        .cyan-border .member-card:hover { border-color: rgba(0, 242, 255, 0.55); background: rgba(0, 242, 255, 0.07); }
+        .purple-border .member-card:hover { border-color: rgba(188, 19, 254, 0.55); background: rgba(188, 19, 254, 0.07); }
+        .gray-border .member-card:hover { border-color: rgba(170, 170, 170, 0.45); background: rgba(255, 255, 255, 0.06); }
+
+        .gold-border { border-top: 4px solid #ffd700; }
+        .cyan-border { border-top: 4px solid #00f2ff; }
+        .purple-border { border-top: 4px solid #bc13fe; }
+        .gray-border { border-top: 4px solid #888888; }
+        
+        .inactive-wrapper { display: flex; justify-content: center; margin-top: 25px; }
+        .inactive-box { width: 100%; max-width: 1030px; min-height: auto; }
+        .inactive-grid { display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 12px 20px; align-items: center; }
+        .inactive-box .member-card { color: #d6d6d6; }
+
+        @media (max-width: 1000px) {
+            .grid { flex-wrap: wrap; }
+            .inactive-grid { grid-template-columns: repeat(2, minmax(200px, 1fr)); }
+        }
+        @media (max-width: 650px) {
+            .inactive-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="members-bg">
+
+    <div class="header-fixed">
+        <div class="logo-container"><img src="shadow.png" alt="Shadow Garden Clan"></div>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="about.html" class="nav-link">ABOUT US</a>
+        <a href="rules.html" class="nav-link">RULES</a>
+        <a href="members.html" class="nav-link active">MEMBERS</a>
+        <a href="links.html" class="nav-link">LINKS</a>
+    </div>
+
+    <div id="members" class="page-content">
+        <div class="grid">
+            <div class="box gold-border">
+                <h3 style="color: #ffd700;">EXPERTS</h3>
+                <div class="member-list">
+                    <div class="member-card founder-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        <div class="founder-badge-wrap">
+                            <svg class="founder-crown" viewBox="0 0 24 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M2 12L4 4L9.5 8.5L12 2L14.5 8.5L20 4L22 12H2Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="role-badge founder-badge">FOUNDER</span>
+                        </div>
+                        $hädøw <span class="id-num">(GR 11512482)</span>
+                    </div>
+                    <div class="member-card leader-card" data-flag="pk">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan">
+                            <span class="flag-country">Pakistan</span>
+                        </span>
+                        <span class="role-badge leader-badge">LEADER</span>
+                        Vòl¢áñõ <span class="id-num">(GR 12641024)</span>
+                    </div>
+                    <div class="member-card council-card" data-flag="pk">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan">
+                            <span class="flag-country">Pakistan</span>
+                        </span>
+                        <span class="role-badge council-badge">COUNCIL</span>
+                        Hawk <span class="id-num">(GR 13349242)</span>
+                    </div>
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        CriminaL <span class="id-num">(GR 11272758)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box cyan-border">
+                <h3 style="color: #00f2ff;">MEDIUMS</h3>
+                <div class="member-list">
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        DragonV <span class="id-num">(GR 12732710)</span>
+                    </div>
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        3BS <span class="id-num">(GR 11949461)</span>
+                    </div>
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        Joke[R] <span class="id-num">(GR 13571361)</span>
+                    </div>
+                    <div class="member-card" data-flag="pk">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan">
+                            <span class="flag-country">Pakistan</span>
+                        </span>
+                        Mirza Muneeb <span class="id-num">(GR 13373773)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box purple-border">
+                <h3 style="color: #bc13fe;">ACADEMY</h3>
+                <div class="member-list">
+                    <div class="member-card" data-flag="de">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/de.png" alt="Germany">
+                            <span class="flag-country">Germany</span>
+                        </span>
+                        Get a life <span class="id-num">(GR 13287644)</span>
+                    </div>
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        Luka <span class="id-num">(GR 13523121)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="inactive-wrapper">
+            <div class="box gray-border inactive-box">
+                <h3 style="color: #aaaaaa;">INACTIVE PLAYERS</h3>
+                <div class="inactive-grid">
+                    <div class="member-card">† Legend Agent † <span class="id-num">(GR 7116937)</span></div>
+                    <div class="member-card" data-flag="pk">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan">
+                            <span class="flag-country">Pakistan</span>
+                        </span>
+                        &lt;-:: R E M N A N T ::-&gt; <span class="id-num">(GR 8117050)</span>
+                    </div>
+                    <div class="member-card" data-flag="pk">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan">
+                            <span class="flag-country">Pakistan</span>
+                        </span>
+                        Ch@in SMoKeR <span class="id-num">(GR 8379115)</span>
+                    </div>
+                    <div class="member-card" data-flag="pk">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/pk.png" alt="Pakistan">
+                            <span class="flag-country">Pakistan</span>
+                        </span>
+                        Katana || Inc <span class="id-num">(GR 9631377)</span>
+                    </div>
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        Pikeman <span class="id-num">(GR 13411235)</span>
+                    </div>
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        &lt; KraTo$ &gt; <span class="id-num">(GR 13474973)</span>
+                    </div>
+                    <div class="member-card" data-flag="es">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/es.png" alt="Spain">
+                            <span class="flag-country">Spain</span>
+                        </span>
+                        Diego <span class="id-num">(GR 13499723)</span>
+                    </div>
+                    <div class="member-card" data-flag="eg">
+                        <span class="flag-badge" aria-hidden="true">
+                            <img src="https://flagcdn.com/w40/eg.png" alt="Egypt">
+                            <span class="flag-country">Egypt</span>
+                        </span>
+                        tal <span class="id-num">(GR 11982955)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مشغل الموسيقى -->
+    <audio id="bg-music" src="https://github.com/sg6529170-droid/shadow/releases/download/v1/bgm.mp3" loop preload="auto" autoplay></audio>
+
+    <div id="music-panel" style="
+        position: fixed;
+        bottom: 18px;
+        left: 18px;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 0, 0, 0.85);
+        border: 1px solid rgba(255, 215, 0, 0.65);
+        border-radius: 999px;
+        padding: 7px 12px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    ">
+        <button id="music-toggle" type="button" aria-label="Toggle music" style="
+            background: transparent;
+            border: none;
+            color: #ffd700;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0 4px;
+        ">♪ ON</button>
+
+        <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.1" aria-label="Volume" style="
+            width: 75px;
+            accent-color: #ffd700;
+            cursor: pointer;
+        ">
+    </div>
+
+    <script>
+        (() => {
+            const audio = document.getElementById('bg-music');
+            const btn = document.getElementById('music-toggle');
+            const vol = document.getElementById('music-volume');
+            const panel = document.getElementById('music-panel');
+            if (!audio || !btn || !vol || !panel) return;
+
+            const savedVol = localStorage.getItem('sg_music_vol');
+            const savedState = localStorage.getItem('sg_music_on');
+            const savedTime = parseFloat(localStorage.getItem('sg_music_time') || '0');
+
+            const shouldPlay = savedState === null ? true : savedState === 'true';
+            const initialVol = savedVol !== null ? parseFloat(savedVol) : 0.1;
+
+            audio.volume = isNaN(initialVol) ? 0.1 : initialVol;
+            vol.value = audio.volume;
+
+            let playing = false;
+            let timeApplied = false;
+
+            const syncUI = () => {
+                btn.textContent = playing ? '♪ ON' : '♪ OFF';
+                btn.style.color = playing ? '#00f2ff' : '#ffd700';
+                panel.style.borderColor = playing ? 'rgba(0, 242, 255, 0.8)' : 'rgba(255, 215, 0, 0.65)';
+            };
+
+            audio.addEventListener('playing', () => {
+                if (!timeApplied && savedTime > 0 && audio.duration && savedTime < audio.duration - 1) {
+                    audio.currentTime = savedTime;
+                    timeApplied = true;
+                }
+            });
+
+            const tryPlay = () => {
+                audio.play().then(() => {
+                    playing = true;
+                    syncUI();
+                }).catch(() => {
+                    playing = false;
+                    syncUI();
+                    const unlock = () => {
+                        if (localStorage.getItem('sg_music_on') !== 'false') {
+                            audio.play().then(() => {
+                                playing = true;
+                                syncUI();
+                            }).catch(() => {});
+                        }
+                        document.removeEventListener('click', unlock);
+                        document.removeEventListener('keydown', unlock);
+                    };
+                    document.addEventListener('click', unlock, { once: true });
+                    document.addEventListener('keydown', unlock, { once: true });
+                });
+            };
+
+            if (shouldPlay) {
+                tryPlay();
+            } else {
+                syncUI();
+            }
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!playing) {
+                    audio.play().then(() => {
+                        playing = true;
+                        localStorage.setItem('sg_music_on', 'true');
+                        syncUI();
+                    }).catch(() => {
+                        btn.textContent = '♪ Err';
+                    });
+                } else {
+                    audio.pause();
+                    playing = false;
+                    localStorage.setItem('sg_music_on', 'false');
+                    syncUI();
+                }
+            });
+
+            vol.addEventListener('input', (e) => {
+                e.stopPropagation();
+                const v = parseFloat(vol.value);
+                audio.volume = v;
+                localStorage.setItem('sg_music_vol', String(v));
+            });
+
+            setInterval(() => {
+                if (!audio.paused) localStorage.setItem('sg_music_time', String(audio.currentTime || 0));
+            }, 1000);
+
+            window.addEventListener('beforeunload', () => {
+                localStorage.setItem('sg_music_time', String(audio.currentTime || 0));
+            });
+        })();
+    </script>
+</body>
+</html>
