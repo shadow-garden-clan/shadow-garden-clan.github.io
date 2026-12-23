@@ -22,8 +22,11 @@
         .page-content { display: block; width: 100%; max-width: 1100px; text-align: center; z-index: 5; animation: fadeIn 0.5s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
         .links-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 15px; margin-bottom: 40px; }
+        .download-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 15px; margin-bottom: 40px; }
         .link-card { background: rgba(0, 0, 0, 0.85); border: 1.5px solid #00f2ff; padding: 12px 0; color: #00f2ff; text-decoration: none; border-radius: 8px; font-size: 18px; font-weight: 700; transition: 0.3s; text-align: center; text-transform: uppercase; }
         .link-card:hover { background: #00f2ff; color: black; box-shadow: 0 0 20px #00f2ff; transform: translateY(-3px); }
+        .download-card { border-color: #ffd700; color: #ffd700; padding: 12px 35px; text-transform: none !important; min-width: 210px; }
+        .download-card:hover { background: #ffd700; color: black; box-shadow: 0 0 20px #ffd700; }
         .streamer-card { border-color: #ff0000; color: #ff0000; text-transform: none !important; }
         .streamer-card:hover { background: #ff0000; color: white; box-shadow: 0 0 20px #ff0000; }
         @media (max-width: 1000px) { .links-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -63,6 +66,12 @@
     </div>
 
     <div id="links" class="page-content">
+        <h2 style="color: #ffd700; font-size: 28px; margin-bottom: 20px; letter-spacing: 3px;">DOWNLOAD GAME</h2>
+        <div class="download-grid">
+            <a href="https://github.com/shadow-garden-clan/shadow-garden-clan.github.io/releases/download/1.3/1.3.rar" download class="link-card download-card">Stronghold 1.3</a>
+            <a href="https://github.com/shadow-garden-clan/shadow-garden-clan.github.io/releases/download/1.1/1.1.rar" download class="link-card download-card">Stronghold 1.1</a>
+        </div>
+
         <h2 style="color: #ff0000; font-size: 28px; margin-bottom: 20px; letter-spacing: 3px;">STREAMERS LINKS</h2>
         <div class="links-grid">
             <a href="https://www.youtube.com/@ShadowGarden-S.G" target="_blank" class="link-card streamer-card">Shadow Garden</a>
