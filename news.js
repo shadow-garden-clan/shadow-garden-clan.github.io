@@ -1,6 +1,12 @@
 const clanNews = [
     
      {
+        title: "+1 Medium player",
+        date: "2026-12-24",
+        content: "Silver Light joined S.G as a medium player welcome!",
+        author: "$hädøw"
+    },
+    {
         title: "Welcome Back, R E M N A N T!",
         date: "2026-12-22",
         content: "After being away for a while, <-:: R E M N A N T ::-> (GR 8117050) is officially back in action",
