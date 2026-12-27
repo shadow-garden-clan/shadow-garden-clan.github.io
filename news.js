@@ -1,6 +1,12 @@
 const clanNews = [
     
      {
+        title: "New Mod Release -»lS.Gl«- mod",
+        date: "2026-12-27",
+        content: "-»|S.G|«- has officially released our custom Stronghold mod, bringing refreshed visuals, cleaner unit and building details, and a sharper battlefield atmosphere. Check the Links page to grab the release and jump back into the shadows.",
+        author: "$hädøw"
+    },
+    {
         title: "+1 Medium player",
         date: "2026-12-24",
         content: "Silver Light joined S.G as a medium player welcome!",
